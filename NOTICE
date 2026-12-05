@@ -1,0 +1,15 @@
+Gladys Concept2 Logbook integration
+Copyright 2026 William-De71
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The workouts come from the Concept2 Logbook API v1
+(https://log.concept2.com/developers/documentation/), read with the personal
+token or the OAuth client of each user. The integration only reads the
+results, the first name of the user and the public challenges; it never
+writes to the Logbook. Totals, personal bests and milestones are computed by
+the integration.
+
+Concept2, RowErg, SkiErg, BikeErg and Logbook are trademarks of Concept2, Inc.
+This community integration is not affiliated with, endorsed or sponsored by
+Concept2, Inc.

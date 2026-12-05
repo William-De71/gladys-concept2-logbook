@@ -1,0 +1,546 @@
+{
+  "note": "Generated from version 0.1.0 (first release). Never update without a documented migration.",
+  "devices": {
+    "marie": {
+      "external_id": "ext:test-integration:user:412233",
+      "should_poll": false,
+      "params": ["LOGBOOK_USER_ID"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:user:412233:last_distance",
+          "category": "distance-sensor",
+          "type": "decimal",
+          "unit": "m",
+          "min": 0,
+          "max": 1000000,
+          "read_only": true,
+          "has_feedback": false
+        },
+        {
+          "external_id": "ext:test-integration:user:412233:last_duration",
+          "category": "duration",
+          "type": "decimal",
+          "unit": "minutes",
+          "min": 0,
+          "max": 1440,
+          "read_only": true,
+          "has_feedback": false
+        },
+        {
+          "external_id": "ext:test-integration:user:412233:last_pace",
+          "category": "duration",
+          "type": "decimal",
+          "unit": "seconds",
+          "min": 0,
+          "max": 900,
+          "read_only": true,
+          "has_feedback": false
+        },
+        {
+          "external_id": "ext:test-integration:user:412233:last_calories",
+          "category": "counter-sensor",
+          "type": "integer",
+          "min": 0,
+          "max": 20000,
+          "read_only": true,
+          "has_feedback": false
+        },
+        {
+          "external_id": "ext:test-integration:user:412233:last_heart_rate",
+          "category": "counter-sensor",
+          "type": "integer",
+          "min": 0,
+          "max": 250,
+          "read_only": true,
+          "has_feedback": false
+        },
+        {
+          "external_id": "ext:test-integration:user:412233:last_stroke_rate",
+          "category": "counter-sensor",
+          "type": "integer",
+          "min": 0,
+          "max": 250,
+          "read_only": true,
+          "has_feedback": false
+        },
+        {
+          "external_id": "ext:test-integration:user:412233:last_machine",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false
+        },
+        {
+          "external_id": "ext:test-integration:user:412233:today_distance",
+          "category": "distance-sensor",
+          "type": "decimal",
+          "unit": "m",
+          "min": 0,
+          "max": 1000000,
+          "read_only": true,
+          "has_feedback": false
+        },
+        {
+          "external_id": "ext:test-integration:user:412233:week_distance",
+          "category": "distance-sensor",
+          "type": "decimal",
+          "unit": "km",
+          "min": 0,
+          "max": 10000,
+          "read_only": true,
+          "has_feedback": false
+        },
+        {
+          "external_id": "ext:test-integration:user:412233:month_distance",
+          "category": "distance-sensor",
+          "type": "decimal",
+          "unit": "km",
+          "min": 0,
+          "max": 50000,
+          "read_only": true,
+          "has_feedback": false
+        },
+        {
+          "external_id": "ext:test-integration:user:412233:season_distance",
+          "category": "distance-sensor",
+          "type": "decimal",
+          "unit": "km",
+          "min": 0,
+          "max": 200000,
+          "read_only": true,
+          "has_feedback": false
+        },
+        {
+          "external_id": "ext:test-integration:user:412233:lifetime_distance",
+          "category": "distance-sensor",
+          "type": "decimal",
+          "unit": "km",
+          "min": 0,
+          "max": 10000000,
+          "read_only": true,
+          "has_feedback": false
+        },
+        {
+          "external_id": "ext:test-integration:user:412233:week_workouts",
+          "category": "counter-sensor",
+          "type": "integer",
+          "min": 0,
+          "max": 1000,
+          "read_only": true,
+          "has_feedback": false
+        }
+      ]
+    }
+  },
+  "manifest": {
+    "actions": ["refresh", "diagnostic", "disconnect"],
+    "config_schema": [
+      {
+        "key": "intro",
+        "type": "section"
+      },
+      {
+        "key": "personal_token",
+        "type": "secret"
+      },
+      {
+        "key": "oauth_intro",
+        "type": "section"
+      },
+      {
+        "key": "client_id",
+        "type": "string"
+      },
+      {
+        "key": "client_secret",
+        "type": "secret"
+      },
+      {
+        "key": "logbook_account",
+        "type": "oauth2"
+      },
+      {
+        "key": "options_intro",
+        "type": "section"
+      },
+      {
+        "key": "interval",
+        "type": "select"
+      },
+      {
+        "key": "language",
+        "type": "select"
+      }
+    ],
+    "scene_triggers": [
+      {
+        "key": "workout_logged",
+        "fields": [
+          {
+            "key": "user",
+            "options": []
+          },
+          {
+            "key": "machine",
+            "options": ["rower", "skierg", "bike", "other"]
+          }
+        ],
+        "variables": [
+          {
+            "key": "user",
+            "type": "string"
+          },
+          {
+            "key": "user_name",
+            "type": "string"
+          },
+          {
+            "key": "workout_id",
+            "type": "string"
+          },
+          {
+            "key": "machine",
+            "type": "string"
+          },
+          {
+            "key": "machine_label",
+            "type": "string"
+          },
+          {
+            "key": "workout_type",
+            "type": "string"
+          },
+          {
+            "key": "date",
+            "type": "string"
+          },
+          {
+            "key": "time_of_day",
+            "type": "string"
+          },
+          {
+            "key": "distance",
+            "type": "number"
+          },
+          {
+            "key": "duration_minutes",
+            "type": "number"
+          },
+          {
+            "key": "time_text",
+            "type": "string"
+          },
+          {
+            "key": "pace_seconds",
+            "type": "number"
+          },
+          {
+            "key": "pace_text",
+            "type": "string"
+          },
+          {
+            "key": "calories",
+            "type": "number"
+          },
+          {
+            "key": "heart_rate",
+            "type": "number"
+          },
+          {
+            "key": "stroke_rate",
+            "type": "number"
+          },
+          {
+            "key": "drag_factor",
+            "type": "number"
+          },
+          {
+            "key": "piece",
+            "type": "string"
+          },
+          {
+            "key": "summary",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "personal_best",
+        "fields": [
+          {
+            "key": "user",
+            "options": []
+          },
+          {
+            "key": "machine",
+            "options": ["rower", "skierg", "bike"]
+          },
+          {
+            "key": "piece",
+            "options": [
+              "d100",
+              "d500",
+              "d1000",
+              "d2000",
+              "d4000",
+              "d5000",
+              "d6000",
+              "d10000",
+              "d20000",
+              "d21097",
+              "d42195",
+              "d100000",
+              "t1",
+              "t4",
+              "t30",
+              "t60"
+            ]
+          }
+        ],
+        "variables": [
+          {
+            "key": "user",
+            "type": "string"
+          },
+          {
+            "key": "user_name",
+            "type": "string"
+          },
+          {
+            "key": "workout_id",
+            "type": "string"
+          },
+          {
+            "key": "machine",
+            "type": "string"
+          },
+          {
+            "key": "machine_label",
+            "type": "string"
+          },
+          {
+            "key": "piece",
+            "type": "string"
+          },
+          {
+            "key": "piece_label",
+            "type": "string"
+          },
+          {
+            "key": "date",
+            "type": "string"
+          },
+          {
+            "key": "distance",
+            "type": "number"
+          },
+          {
+            "key": "time_text",
+            "type": "string"
+          },
+          {
+            "key": "pace_text",
+            "type": "string"
+          },
+          {
+            "key": "previous_text",
+            "type": "string"
+          },
+          {
+            "key": "improvement_text",
+            "type": "string"
+          },
+          {
+            "key": "first",
+            "type": "boolean"
+          },
+          {
+            "key": "summary",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "milestone_reached",
+        "fields": [
+          {
+            "key": "user",
+            "options": []
+          },
+          {
+            "key": "scope",
+            "options": ["lifetime", "season"]
+          }
+        ],
+        "variables": [
+          {
+            "key": "user",
+            "type": "string"
+          },
+          {
+            "key": "user_name",
+            "type": "string"
+          },
+          {
+            "key": "scope",
+            "type": "string"
+          },
+          {
+            "key": "meters",
+            "type": "number"
+          },
+          {
+            "key": "kilometers",
+            "type": "number"
+          },
+          {
+            "key": "season",
+            "type": "number"
+          },
+          {
+            "key": "summary",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "challenge_started",
+        "fields": [],
+        "variables": [
+          {
+            "key": "challenge",
+            "type": "string"
+          },
+          {
+            "key": "name",
+            "type": "string"
+          },
+          {
+            "key": "start",
+            "type": "string"
+          },
+          {
+            "key": "end",
+            "type": "string"
+          },
+          {
+            "key": "description",
+            "type": "string"
+          },
+          {
+            "key": "link",
+            "type": "string"
+          },
+          {
+            "key": "summary",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "scene_actions": [
+      {
+        "key": "get_summary",
+        "fields": ["user"],
+        "outputs": [
+          {
+            "key": "user_name",
+            "type": "string"
+          },
+          {
+            "key": "last_machine",
+            "type": "string"
+          },
+          {
+            "key": "last_date",
+            "type": "string"
+          },
+          {
+            "key": "last_distance",
+            "type": "number"
+          },
+          {
+            "key": "last_time_text",
+            "type": "string"
+          },
+          {
+            "key": "last_pace_text",
+            "type": "string"
+          },
+          {
+            "key": "last_calories",
+            "type": "number"
+          },
+          {
+            "key": "last_heart_rate",
+            "type": "number"
+          },
+          {
+            "key": "last_stroke_rate",
+            "type": "number"
+          },
+          {
+            "key": "today_meters",
+            "type": "number"
+          },
+          {
+            "key": "week_meters",
+            "type": "number"
+          },
+          {
+            "key": "week_workouts",
+            "type": "number"
+          },
+          {
+            "key": "month_meters",
+            "type": "number"
+          },
+          {
+            "key": "season_meters",
+            "type": "number"
+          },
+          {
+            "key": "lifetime_meters",
+            "type": "number"
+          },
+          {
+            "key": "best_2000_text",
+            "type": "string"
+          },
+          {
+            "key": "summary",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "widgets": [
+      {
+        "key": "last_workout",
+        "settings": [],
+        "options": {}
+      },
+      {
+        "key": "totals",
+        "settings": ["machine"],
+        "options": {
+          "machine": ["all", "rower", "skierg", "bike"]
+        }
+      },
+      {
+        "key": "records",
+        "settings": ["machine"],
+        "options": {
+          "machine": ["rower", "skierg", "bike"]
+        }
+      },
+      {
+        "key": "challenges",
+        "settings": [],
+        "options": {}
+      }
+    ]
+  }
+}

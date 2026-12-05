@@ -1,0 +1,1616 @@
+{
+  "manifest_version": 1,
+  "type": "device",
+  "name": "Concept2 Logbook",
+  "description": {
+    "en": "RowErg, SkiErg and BikeErg workouts from the Concept2 Logbook, with records, scenes and widgets.",
+    "fr": "Séances RowErg, SkiErg et BikeErg du Logbook Concept2, avec records, scènes et widgets.",
+    "de": "RowErg-, SkiErg- und BikeErg-Trainings aus dem Concept2 Logbook, mit Rekorden, Szenen und Widgets.",
+    "es": "Sesiones RowErg, SkiErg y BikeErg del Logbook de Concept2, con récords, escenas y widgets."
+  },
+  "version": "0.1.0",
+  "docker_image": "ghcr.io/william-de71/gladys-concept2-logbook:0.1.0",
+  "gladys_version": ">=5.3.0",
+  "categories": ["leisure", "services"],
+  "keywords": [
+    "Concept2",
+    "RowErg",
+    "SkiErg",
+    "BikeErg",
+    "rameur",
+    "aviron",
+    "rowing machine",
+    "ErgData",
+    "PM5",
+    "indoor rowing"
+  ],
+  "cover_image": "https://raw.githubusercontent.com/William-De71/gladys-concept2-logbook/main/cover.jpg",
+  "transports": ["cloud"],
+  "config_schema": [
+    {
+      "key": "intro",
+      "type": "section",
+      "label": {
+        "en": "1. Simplest: a personal token",
+        "fr": "1. Le plus simple : un jeton personnel",
+        "de": "1. Am einfachsten: ein persönliches Token",
+        "es": "1. Lo más sencillo: un token personal"
+      },
+      "description": {
+        "en": "Concept2 suggests it for personal use: sign in to log.concept2.com, open Edit Profile > Applications, generate a token for the Concept2 Logbook API integration and paste it below. Gladys only reads your results and your first name.",
+        "fr": "Concept2 le conseille pour un usage personnel : connectez-vous sur log.concept2.com, ouvrez Edit Profile > Applications, générez un jeton pour « Concept2 Logbook API integration » et collez-le ci-dessous. Gladys lit seulement vos résultats et votre prénom.",
+        "de": "Concept2 empfiehlt es für den privaten Gebrauch: Melde dich bei log.concept2.com an, öffne Edit Profile > Applications, erzeuge ein Token für „Concept2 Logbook API integration“ und füge es unten ein. Gladys liest nur deine Ergebnisse und deinen Vornamen.",
+        "es": "Concept2 lo recomienda para uso personal: inicie sesión en log.concept2.com, abra Edit Profile > Applications, genere un token para «Concept2 Logbook API integration» y péguelo abajo. Gladys solo lee sus resultados y su nombre."
+      },
+      "links": [
+        {
+          "url": "https://log.concept2.com/profile",
+          "label": {
+            "en": "Concept2 Logbook profile",
+            "fr": "Profil du Logbook Concept2",
+            "de": "Concept2-Logbook-Profil",
+            "es": "Perfil del Logbook de Concept2"
+          }
+        },
+        {
+          "url": "https://github.com/William-De71/gladys-concept2-logbook/blob/main/docs/en.md",
+          "label": {
+            "en": "Step-by-step guide",
+            "fr": "Guide pas à pas",
+            "de": "Schritt-für-Schritt-Anleitung",
+            "es": "Guía paso a paso"
+          }
+        }
+      ]
+    },
+    {
+      "key": "personal_token",
+      "type": "secret",
+      "required": false,
+      "label": {
+        "en": "Personal token",
+        "fr": "Jeton personnel",
+        "de": "Persönliches Token",
+        "es": "Token personal"
+      },
+      "description": {
+        "en": "Kept in Gladys, never shown again nor logged. When it is set, the OAuth client below is not used.",
+        "fr": "Conservé dans Gladys, plus jamais affiché ni journalisé. Quand il est saisi, le client OAuth ci-dessous n’est pas utilisé.",
+        "de": "Bleibt in Gladys, wird nie wieder angezeigt oder protokolliert. Ist es gesetzt, wird der OAuth-Client unten nicht verwendet.",
+        "es": "Se guarda en Gladys, nunca se vuelve a mostrar ni se registra. Si está definido, no se usa el cliente OAuth de abajo."
+      }
+    },
+    {
+      "key": "oauth_intro",
+      "type": "section",
+      "label": {
+        "en": "2. Or: your own OAuth client",
+        "fr": "2. Ou : votre propre client OAuth",
+        "de": "2. Oder: dein eigener OAuth-Client",
+        "es": "2. O bien: su propio cliente OAuth"
+      },
+      "description": {
+        "en": "Only if you prefer a renewable connection: in the API key portal of log.concept2.com/developers, create a client with the scopes user:read and results:read and the redirect URL https://my.gladysassistant.com/redirect/oauth, copy its Client ID and Client Secret, save, then press Connect.",
+        "fr": "Seulement si vous préférez une connexion renouvelable : dans le portail des clés d’API de log.concept2.com/developers, créez un client avec les autorisations user:read et results:read et l’URL de redirection https://my.gladysassistant.com/redirect/oauth, copiez son Client ID et son Client Secret, enregistrez, puis appuyez sur Connecter.",
+        "de": "Nur wenn du eine erneuerbare Verbindung bevorzugst: Erstelle im API-Key-Portal von log.concept2.com/developers einen Client mit den Scopes user:read und results:read und der Redirect-URL https://my.gladysassistant.com/redirect/oauth, kopiere Client ID und Client Secret, speichere und drücke dann Verbinden.",
+        "es": "Solo si prefiere una conexión renovable: en el portal de claves de API de log.concept2.com/developers, cree un cliente con los permisos user:read y results:read y la URL de redirección https://my.gladysassistant.com/redirect/oauth, copie su Client ID y su Client Secret, guarde y pulse Conectar."
+      },
+      "links": [
+        {
+          "url": "https://log.concept2.com/developers/documentation/",
+          "label": {
+            "en": "Logbook API documentation",
+            "fr": "Documentation de l’API",
+            "de": "API-Dokumentation",
+            "es": "Documentación de la API"
+          }
+        }
+      ]
+    },
+    {
+      "key": "client_id",
+      "type": "string",
+      "required": false,
+      "label": {
+        "en": "Client ID",
+        "fr": "Client ID",
+        "de": "Client ID",
+        "es": "Client ID"
+      },
+      "description": {
+        "en": "The Client ID of your Concept2 client.",
+        "fr": "Le Client ID de votre client Concept2.",
+        "de": "Die Client ID deines Concept2-Clients.",
+        "es": "El Client ID de su cliente Concept2."
+      }
+    },
+    {
+      "key": "client_secret",
+      "type": "secret",
+      "required": false,
+      "label": {
+        "en": "Client Secret",
+        "fr": "Client Secret",
+        "de": "Client Secret",
+        "es": "Client Secret"
+      },
+      "description": {
+        "en": "Kept in Gladys, never shown again nor logged.",
+        "fr": "Conservé dans Gladys, plus jamais affiché ni journalisé.",
+        "de": "Bleibt in Gladys, wird nie wieder angezeigt oder protokolliert.",
+        "es": "Se guarda en Gladys, nunca se vuelve a mostrar ni se registra."
+      }
+    },
+    {
+      "key": "logbook_account",
+      "type": "oauth2",
+      "label": {
+        "en": "Connect with Concept2",
+        "fr": "Se connecter avec Concept2",
+        "de": "Mit Concept2 verbinden",
+        "es": "Conectar con Concept2"
+      },
+      "description": {
+        "en": "Save the client first. Gladys only asks to read your profile and your results; it never changes your Logbook.",
+        "fr": "Enregistrez d’abord le client. Gladys demande seulement à lire votre profil et vos résultats ; elle ne modifie jamais votre Logbook.",
+        "de": "Speichere zuerst den Client. Gladys fragt nur Lesezugriff auf dein Profil und deine Ergebnisse an und ändert dein Logbook nie.",
+        "es": "Guarde primero el cliente. Gladys solo pide leer su perfil y sus resultados; nunca cambia su Logbook."
+      }
+    },
+    {
+      "key": "options_intro",
+      "type": "section",
+      "label": {
+        "en": "3. Options",
+        "fr": "3. Options",
+        "de": "3. Optionen",
+        "es": "3. Opciones"
+      }
+    },
+    {
+      "key": "interval",
+      "type": "select",
+      "required": false,
+      "default": "30",
+      "label": {
+        "en": "Reading interval",
+        "fr": "Fréquence de lecture",
+        "de": "Abfrageintervall",
+        "es": "Intervalo de lectura"
+      },
+      "description": {
+        "en": "How often Gladys asks the Logbook for new workouts (one request each time, the whole Logbook once a day).",
+        "fr": "À quelle fréquence Gladys demande les nouvelles séances au Logbook (une requête à chaque fois, tout le Logbook une fois par jour).",
+        "de": "Wie oft Gladys das Logbook nach neuen Trainings fragt (jeweils eine Anfrage, das ganze Logbook einmal am Tag).",
+        "es": "Con qué frecuencia Gladys pide al Logbook las nuevas sesiones (una solicitud cada vez, todo el Logbook una vez al día)."
+      },
+      "options": [
+        {
+          "value": "15",
+          "label": {
+            "en": "Every 15 minutes",
+            "fr": "Toutes les 15 minutes",
+            "de": "Alle 15 Minuten",
+            "es": "Cada 15 minutos"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "Every 30 minutes",
+            "fr": "Toutes les 30 minutes",
+            "de": "Alle 30 Minuten",
+            "es": "Cada 30 minutos"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "Every hour",
+            "fr": "Toutes les heures",
+            "de": "Stündlich",
+            "es": "Cada hora"
+          }
+        }
+      ]
+    },
+    {
+      "key": "language",
+      "type": "select",
+      "required": false,
+      "default": "auto",
+      "label": {
+        "en": "Language of the texts",
+        "fr": "Langue des textes",
+        "de": "Sprache der Texte",
+        "es": "Idioma de los textos"
+      },
+      "description": {
+        "en": "For the device name, the machine names and the scene summaries. Automatic follows the language of your dashboard.",
+        "fr": "Pour le nom de l’appareil, les noms des machines et les résumés des scènes. Automatique suit la langue de votre tableau de bord.",
+        "de": "Für den Gerätenamen, die Gerätenamen der Maschinen und die Szenen-Zusammenfassungen. Automatisch folgt der Sprache deines Dashboards.",
+        "es": "Para el nombre del dispositivo, los nombres de las máquinas y los resúmenes de las escenas. Automático sigue el idioma de su panel."
+      },
+      "options": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Automatic",
+            "fr": "Automatique",
+            "de": "Automatisch",
+            "es": "Automático"
+          }
+        },
+        {
+          "value": "en",
+          "label": {
+            "en": "English",
+            "fr": "Anglais",
+            "de": "Englisch",
+            "es": "Inglés"
+          }
+        },
+        {
+          "value": "fr",
+          "label": {
+            "en": "French",
+            "fr": "Français",
+            "de": "Französisch",
+            "es": "Francés"
+          }
+        },
+        {
+          "value": "de",
+          "label": {
+            "en": "German",
+            "fr": "Allemand",
+            "de": "Deutsch",
+            "es": "Alemán"
+          }
+        },
+        {
+          "value": "es",
+          "label": {
+            "en": "Spanish",
+            "fr": "Espagnol",
+            "de": "Spanisch",
+            "es": "Español"
+          }
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "key": "refresh",
+      "timeout_seconds": 120,
+      "label": {
+        "en": "Sync now",
+        "fr": "Synchroniser maintenant",
+        "de": "Jetzt abrufen",
+        "es": "Sincronizar ahora"
+      },
+      "description": {
+        "en": "Reads the Logbook now instead of waiting for the next reading.",
+        "fr": "Lit le Logbook tout de suite sans attendre la prochaine lecture.",
+        "de": "Fragt das Logbook sofort ab, ohne auf die nächste Abfrage zu warten.",
+        "es": "Lee el Logbook ahora sin esperar a la próxima lectura."
+      }
+    },
+    {
+      "key": "diagnostic",
+      "timeout_seconds": 15,
+      "label": {
+        "en": "Diagnostic",
+        "fr": "Diagnostic",
+        "de": "Diagnose",
+        "es": "Diagnóstico"
+      },
+      "description": {
+        "en": "Writes an anonymized summary to the logs of the integration, to attach to a bug report.",
+        "fr": "Écrit un résumé anonymisé dans les journaux de l’intégration, à joindre à un rapport de bug.",
+        "de": "Schreibt eine anonymisierte Zusammenfassung in die Protokolle der Integration, für einen Fehlerbericht.",
+        "es": "Escribe un resumen anonimizado en los registros de la integración, para adjuntarlo a un informe de error."
+      }
+    },
+    {
+      "key": "disconnect",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "Unlink the OAuth account",
+        "fr": "Délier le compte OAuth",
+        "de": "OAuth-Konto trennen",
+        "es": "Desvincular la cuenta OAuth"
+      },
+      "description": {
+        "en": "Forgets the OAuth tokens. The device stays, without new values. With a personal token, clear its field instead.",
+        "fr": "Oublie les jetons OAuth. L’appareil reste, sans nouvelles valeurs. Avec un jeton personnel, videz plutôt son champ.",
+        "de": "Vergisst die OAuth-Tokens. Das Gerät bleibt, ohne neue Werte. Mit einem persönlichen Token leere stattdessen sein Feld.",
+        "es": "Olvida los tokens OAuth. El dispositivo se queda, sin valores nuevos. Con un token personal, vacíe su campo."
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "key": "last_workout",
+      "icon": "activity",
+      "action_timeout_seconds": 120,
+      "label": {
+        "en": "Last workout",
+        "fr": "Dernière séance",
+        "de": "Letztes Training",
+        "es": "Último entreno"
+      },
+      "description": {
+        "en": "Distance, time, pace, stroke rate, heart rate and calories of the last workout.",
+        "fr": "Distance, temps, allure, cadence, cœur et calories de la dernière séance.",
+        "de": "Distanz, Zeit, Tempo, Schlagzahl, Puls und Kalorien des letzten Trainings.",
+        "es": "Distancia, tiempo, ritmo, paladas, pulso y calorías de la última sesión."
+      }
+    },
+    {
+      "key": "totals",
+      "icon": "bar-chart-2",
+      "label": {
+        "en": "Concept2 totals",
+        "fr": "Totaux Concept2",
+        "de": "Concept2-Summen",
+        "es": "Totales Concept2"
+      },
+      "description": {
+        "en": "Kilometers of the last twelve weeks, with the week, month, season and lifetime totals.",
+        "fr": "Kilomètres des 12 dernières semaines, totaux de la semaine, du mois, de la saison et cumulé.",
+        "de": "Kilometer der letzten 12 Wochen, Summen von Woche, Monat, Saison und insgesamt.",
+        "es": "Kilómetros de las 12 últimas semanas, totales de semana, mes, temporada y acumulado."
+      },
+      "settings": [
+        {
+          "key": "machine",
+          "type": "select",
+          "required": false,
+          "default": "all",
+          "label": {
+            "en": "Machine",
+            "fr": "Machine",
+            "de": "Gerät",
+            "es": "Máquina"
+          },
+          "options": [
+            {
+              "value": "all",
+              "label": {
+                "en": "All machines",
+                "fr": "Toutes les machines",
+                "de": "Alle Geräte",
+                "es": "Todas las máquinas"
+              }
+            },
+            {
+              "value": "rower",
+              "label": {
+                "en": "RowErg",
+                "fr": "RowErg",
+                "de": "RowErg",
+                "es": "RowErg"
+              }
+            },
+            {
+              "value": "skierg",
+              "label": {
+                "en": "SkiErg",
+                "fr": "SkiErg",
+                "de": "SkiErg",
+                "es": "SkiErg"
+              }
+            },
+            {
+              "value": "bike",
+              "label": {
+                "en": "BikeErg",
+                "fr": "BikeErg",
+                "de": "BikeErg",
+                "es": "BikeErg"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "records",
+      "icon": "award",
+      "label": {
+        "en": "Personal bests",
+        "fr": "Records personnels",
+        "de": "Bestleistungen",
+        "es": "Marcas personales"
+      },
+      "description": {
+        "en": "Your best on each standard piece of the Concept2 rankings (500 m, 2,000 m, 30 min…).",
+        "fr": "Votre meilleur résultat sur chaque épreuve type Concept2 (500 m, 2 000 m, 30 min…).",
+        "de": "Deine Bestleistung auf jeder Concept2-Standardstrecke (500 m, 2.000 m, 30 Min.…).",
+        "es": "Su mejor marca en cada prueba estándar de Concept2 (500 m, 2000 m, 30 min…)."
+      },
+      "settings": [
+        {
+          "key": "machine",
+          "type": "select",
+          "required": false,
+          "default": "rower",
+          "label": {
+            "en": "Machine",
+            "fr": "Machine",
+            "de": "Gerät",
+            "es": "Máquina"
+          },
+          "options": [
+            {
+              "value": "rower",
+              "label": {
+                "en": "RowErg",
+                "fr": "RowErg",
+                "de": "RowErg",
+                "es": "RowErg"
+              }
+            },
+            {
+              "value": "skierg",
+              "label": {
+                "en": "SkiErg",
+                "fr": "SkiErg",
+                "de": "SkiErg",
+                "es": "SkiErg"
+              }
+            },
+            {
+              "value": "bike",
+              "label": {
+                "en": "BikeErg",
+                "fr": "BikeErg",
+                "de": "BikeErg",
+                "es": "BikeErg"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "challenges",
+      "icon": "flag",
+      "label": {
+        "en": "Concept2 challenges",
+        "fr": "Défis Concept2",
+        "de": "Concept2-Challenges",
+        "es": "Retos Concept2"
+      },
+      "description": {
+        "en": "The Concept2 challenges open now and those starting within 30 days, with their link.",
+        "fr": "Les défis Concept2 en cours et ceux qui commencent dans les 30 jours, avec leur lien.",
+        "de": "Die laufenden Concept2-Challenges und die in den nächsten 30 Tagen, mit ihrem Link.",
+        "es": "Los retos Concept2 abiertos y los que empiezan en 30 días, con su enlace."
+      }
+    }
+  ],
+  "scene_triggers": [
+    {
+      "key": "workout_logged",
+      "label": {
+        "en": "Concept2: workout logged",
+        "fr": "Concept2 : séance enregistrée",
+        "de": "Concept2: Training eingetragen",
+        "es": "Concept2: sesión registrada"
+      },
+      "description": {
+        "en": "A new workout reached the Logbook (ErgData, USB stick, app or web). Seen at the next reading; workouts older than two days are not announced.",
+        "fr": "Une nouvelle séance est arrivée dans le Logbook (ErgData, clé USB, application ou web). Vue à la lecture suivante ; les séances de plus de deux jours ne sont pas annoncées.",
+        "de": "Ein neues Training ist im Logbook angekommen (ErgData, USB-Stick, App oder Web). Bei der nächsten Abfrage erkannt; Trainings, die älter als zwei Tage sind, werden nicht gemeldet.",
+        "es": "Una nueva sesión llegó al Logbook (ErgData, memoria USB, aplicación o web). Se detecta en la siguiente lectura; las sesiones de más de dos días no se anuncian."
+      },
+      "fields": [
+        {
+          "key": "user",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Concept2 Logbook",
+            "fr": "Logbook Concept2",
+            "de": "Concept2 Logbook",
+            "es": "Logbook de Concept2"
+          },
+          "description": {
+            "en": "Leave empty for any Logbook.",
+            "fr": "Laissez vide pour tous les Logbooks.",
+            "de": "Leer lassen für jedes Logbook.",
+            "es": "Déjelo vacío para cualquier Logbook."
+          }
+        },
+        {
+          "key": "machine",
+          "type": "multi_select",
+          "required": false,
+          "label": {
+            "en": "Machine",
+            "fr": "Machine",
+            "de": "Gerät",
+            "es": "Máquina"
+          },
+          "description": {
+            "en": "Leave empty for any machine.",
+            "fr": "Laissez vide pour toutes les machines.",
+            "de": "Leer lassen für jedes Gerät.",
+            "es": "Déjelo vacío para cualquier máquina."
+          },
+          "options": [
+            {
+              "value": "rower",
+              "label": {
+                "en": "RowErg",
+                "fr": "RowErg",
+                "de": "RowErg",
+                "es": "RowErg"
+              }
+            },
+            {
+              "value": "skierg",
+              "label": {
+                "en": "SkiErg",
+                "fr": "SkiErg",
+                "de": "SkiErg",
+                "es": "SkiErg"
+              }
+            },
+            {
+              "value": "bike",
+              "label": {
+                "en": "BikeErg",
+                "fr": "BikeErg",
+                "de": "BikeErg",
+                "es": "BikeErg"
+              }
+            },
+            {
+              "value": "other",
+              "label": {
+                "en": "Other (water, snow, paddle…)",
+                "fr": "Autre (eau, neige, pagaie…)",
+                "de": "Sonstiges (Wasser, Schnee, Paddeln…)",
+                "es": "Otro (agua, nieve, pala…)"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "user",
+          "type": "string",
+          "label": {
+            "en": "Logbook device",
+            "fr": "Appareil du Logbook",
+            "de": "Gerät des Logbooks",
+            "es": "Dispositivo del Logbook"
+          }
+        },
+        {
+          "key": "user_name",
+          "type": "string",
+          "label": {
+            "en": "First name",
+            "fr": "Prénom",
+            "de": "Vorname",
+            "es": "Nombre"
+          }
+        },
+        {
+          "key": "workout_id",
+          "type": "string",
+          "label": {
+            "en": "Workout id",
+            "fr": "Id de la séance",
+            "de": "Trainings-ID",
+            "es": "Id de la sesión"
+          }
+        },
+        {
+          "key": "machine",
+          "type": "string",
+          "label": {
+            "en": "Machine (rower, skierg, bike, other)",
+            "fr": "Machine (rower, skierg, bike, other)",
+            "de": "Gerät (rower, skierg, bike, other)",
+            "es": "Máquina (rower, skierg, bike, other)"
+          }
+        },
+        {
+          "key": "machine_label",
+          "type": "string",
+          "label": {
+            "en": "Machine name",
+            "fr": "Nom de la machine",
+            "de": "Name des Geräts",
+            "es": "Nombre de la máquina"
+          }
+        },
+        {
+          "key": "workout_type",
+          "type": "string",
+          "label": {
+            "en": "Workout type (JustRow, FixedDistanceSplits…)",
+            "fr": "Type de séance (JustRow, FixedDistanceSplits…)",
+            "de": "Trainingsart (JustRow, FixedDistanceSplits…)",
+            "es": "Tipo de sesión (JustRow, FixedDistanceSplits…)"
+          }
+        },
+        {
+          "key": "date",
+          "type": "string",
+          "label": {
+            "en": "Date (YYYY-MM-DD)",
+            "fr": "Date (AAAA-MM-JJ)",
+            "de": "Datum (JJJJ-MM-TT)",
+            "es": "Fecha (AAAA-MM-DD)"
+          }
+        },
+        {
+          "key": "time_of_day",
+          "type": "string",
+          "label": {
+            "en": "End time (HH:MM)",
+            "fr": "Heure de fin (HH:MM)",
+            "de": "Endzeit (HH:MM)",
+            "es": "Hora de fin (HH:MM)"
+          }
+        },
+        {
+          "key": "distance",
+          "type": "number",
+          "label": {
+            "en": "Distance (m)",
+            "fr": "Distance (m)",
+            "de": "Distanz (m)",
+            "es": "Distancia (m)"
+          }
+        },
+        {
+          "key": "duration_minutes",
+          "type": "number",
+          "label": {
+            "en": "Work time (min)",
+            "fr": "Temps de travail (min)",
+            "de": "Arbeitszeit (Min.)",
+            "es": "Tiempo de trabajo (min)"
+          }
+        },
+        {
+          "key": "time_text",
+          "type": "string",
+          "label": {
+            "en": "Time as on the monitor (7:12.4)",
+            "fr": "Temps comme sur le moniteur (7:12.4)",
+            "de": "Zeit wie am Monitor (7:12.4)",
+            "es": "Tiempo como en el monitor (7:12.4)"
+          }
+        },
+        {
+          "key": "pace_seconds",
+          "type": "number",
+          "label": {
+            "en": "Pace (s per 500 m, per 1,000 m on a BikeErg)",
+            "fr": "Allure (s aux 500 m, aux 1 000 m sur BikeErg)",
+            "de": "Tempo (s pro 500 m, pro 1.000 m auf dem BikeErg)",
+            "es": "Ritmo (s por 500 m, por 1000 m en BikeErg)"
+          }
+        },
+        {
+          "key": "pace_text",
+          "type": "string",
+          "label": {
+            "en": "Pace (1:48.1)",
+            "fr": "Allure (1:48.1)",
+            "de": "Tempo (1:48.1)",
+            "es": "Ritmo (1:48.1)"
+          }
+        },
+        {
+          "key": "calories",
+          "type": "number",
+          "label": {
+            "en": "Calories (kcal)",
+            "fr": "Calories (kcal)",
+            "de": "Kalorien (kcal)",
+            "es": "Calorías (kcal)"
+          }
+        },
+        {
+          "key": "heart_rate",
+          "type": "number",
+          "label": {
+            "en": "Average heart rate (bpm)",
+            "fr": "Fréquence cardiaque moyenne (bpm)",
+            "de": "Durchschnittliche Herzfrequenz (S/min)",
+            "es": "Frecuencia cardiaca media (ppm)"
+          }
+        },
+        {
+          "key": "stroke_rate",
+          "type": "number",
+          "label": {
+            "en": "Stroke rate (spm, rpm on a BikeErg)",
+            "fr": "Cadence (coups/min, tr/min sur BikeErg)",
+            "de": "Schlagzahl (SPM, U/min auf dem BikeErg)",
+            "es": "Ritmo de palada (ppm, rpm en BikeErg)"
+          }
+        },
+        {
+          "key": "drag_factor",
+          "type": "number",
+          "label": {
+            "en": "Drag factor",
+            "fr": "Facteur de traînée",
+            "de": "Widerstandsfaktor",
+            "es": "Factor de arrastre"
+          }
+        },
+        {
+          "key": "piece",
+          "type": "string",
+          "label": {
+            "en": "Standard piece (d2000, t30…), empty otherwise",
+            "fr": "Épreuve type (d2000, t30…), vide sinon",
+            "de": "Standardstrecke (d2000, t30…), sonst leer",
+            "es": "Prueba estándar (d2000, t30…), vacía si no"
+          }
+        },
+        {
+          "key": "summary",
+          "type": "string",
+          "label": {
+            "en": "Summary",
+            "fr": "Résumé",
+            "de": "Zusammenfassung",
+            "es": "Resumen"
+          }
+        }
+      ]
+    },
+    {
+      "key": "personal_best",
+      "label": {
+        "en": "Concept2: personal best",
+        "fr": "Concept2 : record personnel",
+        "de": "Concept2: Bestleistung",
+        "es": "Concept2: marca personal"
+      },
+      "description": {
+        "en": "A new workout is your best ever on a standard piece of the Concept2 rankings (single 2,000 m, 30 min…) on that machine, or your first one.",
+        "fr": "Une nouvelle séance est votre meilleure sur une épreuve type des classements Concept2 (2 000 m, 30 min… d’une traite) sur cette machine, ou votre première.",
+        "de": "Ein neues Training ist deine beste Leistung auf einer Standardstrecke der Concept2-Ranglisten (2.000 m, 30 Min.… am Stück) auf diesem Gerät, oder deine erste.",
+        "es": "Una nueva sesión es su mejor marca en una prueba estándar de las clasificaciones Concept2 (2000 m, 30 min… de una vez) en esa máquina, o la primera."
+      },
+      "fields": [
+        {
+          "key": "user",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Concept2 Logbook",
+            "fr": "Logbook Concept2",
+            "de": "Concept2 Logbook",
+            "es": "Logbook de Concept2"
+          },
+          "description": {
+            "en": "Leave empty for any Logbook.",
+            "fr": "Laissez vide pour tous les Logbooks.",
+            "de": "Leer lassen für jedes Logbook.",
+            "es": "Déjelo vacío para cualquier Logbook."
+          }
+        },
+        {
+          "key": "machine",
+          "type": "multi_select",
+          "required": false,
+          "label": {
+            "en": "Machine",
+            "fr": "Machine",
+            "de": "Gerät",
+            "es": "Máquina"
+          },
+          "description": {
+            "en": "Leave empty for any machine.",
+            "fr": "Laissez vide pour toutes les machines.",
+            "de": "Leer lassen für jedes Gerät.",
+            "es": "Déjelo vacío para cualquier máquina."
+          },
+          "options": [
+            {
+              "value": "rower",
+              "label": {
+                "en": "RowErg",
+                "fr": "RowErg",
+                "de": "RowErg",
+                "es": "RowErg"
+              }
+            },
+            {
+              "value": "skierg",
+              "label": {
+                "en": "SkiErg",
+                "fr": "SkiErg",
+                "de": "SkiErg",
+                "es": "SkiErg"
+              }
+            },
+            {
+              "value": "bike",
+              "label": {
+                "en": "BikeErg",
+                "fr": "BikeErg",
+                "de": "BikeErg",
+                "es": "BikeErg"
+              }
+            }
+          ]
+        },
+        {
+          "key": "piece",
+          "type": "multi_select",
+          "required": false,
+          "label": {
+            "en": "Piece",
+            "fr": "Épreuve",
+            "de": "Strecke",
+            "es": "Prueba"
+          },
+          "description": {
+            "en": "Leave empty for any piece.",
+            "fr": "Laissez vide pour toutes les épreuves.",
+            "de": "Leer lassen für jede Strecke.",
+            "es": "Déjelo vacío para cualquier prueba."
+          },
+          "options": [
+            {
+              "value": "d100",
+              "label": {
+                "en": "100 m",
+                "fr": "100 m",
+                "de": "100 m",
+                "es": "100 m"
+              }
+            },
+            {
+              "value": "d500",
+              "label": {
+                "en": "500 m",
+                "fr": "500 m",
+                "de": "500 m",
+                "es": "500 m"
+              }
+            },
+            {
+              "value": "d1000",
+              "label": {
+                "en": "1,000 m",
+                "fr": "1 000 m",
+                "de": "1.000 m",
+                "es": "1000 m"
+              }
+            },
+            {
+              "value": "d2000",
+              "label": {
+                "en": "2,000 m",
+                "fr": "2 000 m",
+                "de": "2.000 m",
+                "es": "2000 m"
+              }
+            },
+            {
+              "value": "d4000",
+              "label": {
+                "en": "4,000 m",
+                "fr": "4 000 m",
+                "de": "4.000 m",
+                "es": "4000 m"
+              }
+            },
+            {
+              "value": "d5000",
+              "label": {
+                "en": "5,000 m",
+                "fr": "5 000 m",
+                "de": "5.000 m",
+                "es": "5000 m"
+              }
+            },
+            {
+              "value": "d6000",
+              "label": {
+                "en": "6,000 m",
+                "fr": "6 000 m",
+                "de": "6.000 m",
+                "es": "6000 m"
+              }
+            },
+            {
+              "value": "d10000",
+              "label": {
+                "en": "10,000 m",
+                "fr": "10 000 m",
+                "de": "10.000 m",
+                "es": "10.000 m"
+              }
+            },
+            {
+              "value": "d20000",
+              "label": {
+                "en": "20,000 m",
+                "fr": "20 000 m",
+                "de": "20.000 m",
+                "es": "20.000 m"
+              }
+            },
+            {
+              "value": "d21097",
+              "label": {
+                "en": "Half marathon",
+                "fr": "Semi-marathon",
+                "de": "Halbmarathon",
+                "es": "Media maratón"
+              }
+            },
+            {
+              "value": "d42195",
+              "label": {
+                "en": "Marathon",
+                "fr": "Marathon",
+                "de": "Marathon",
+                "es": "Maratón"
+              }
+            },
+            {
+              "value": "d100000",
+              "label": {
+                "en": "100 km",
+                "fr": "100 km",
+                "de": "100 km",
+                "es": "100 km"
+              }
+            },
+            {
+              "value": "t1",
+              "label": {
+                "en": "1 min",
+                "fr": "1 min",
+                "de": "1 Min.",
+                "es": "1 min"
+              }
+            },
+            {
+              "value": "t4",
+              "label": {
+                "en": "4 min",
+                "fr": "4 min",
+                "de": "4 Min.",
+                "es": "4 min"
+              }
+            },
+            {
+              "value": "t30",
+              "label": {
+                "en": "30 min",
+                "fr": "30 min",
+                "de": "30 Min.",
+                "es": "30 min"
+              }
+            },
+            {
+              "value": "t60",
+              "label": {
+                "en": "60 min",
+                "fr": "60 min",
+                "de": "60 Min.",
+                "es": "60 min"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "user",
+          "type": "string",
+          "label": {
+            "en": "Logbook device",
+            "fr": "Appareil du Logbook",
+            "de": "Gerät des Logbooks",
+            "es": "Dispositivo del Logbook"
+          }
+        },
+        {
+          "key": "user_name",
+          "type": "string",
+          "label": {
+            "en": "First name",
+            "fr": "Prénom",
+            "de": "Vorname",
+            "es": "Nombre"
+          }
+        },
+        {
+          "key": "workout_id",
+          "type": "string",
+          "label": {
+            "en": "Workout id",
+            "fr": "Id de la séance",
+            "de": "Trainings-ID",
+            "es": "Id de la sesión"
+          }
+        },
+        {
+          "key": "machine",
+          "type": "string",
+          "label": {
+            "en": "Machine (rower, skierg, bike)",
+            "fr": "Machine (rower, skierg, bike)",
+            "de": "Gerät (rower, skierg, bike)",
+            "es": "Máquina (rower, skierg, bike)"
+          }
+        },
+        {
+          "key": "machine_label",
+          "type": "string",
+          "label": {
+            "en": "Machine name",
+            "fr": "Nom de la machine",
+            "de": "Name des Geräts",
+            "es": "Nombre de la máquina"
+          }
+        },
+        {
+          "key": "piece",
+          "type": "string",
+          "label": {
+            "en": "Piece (d2000, t30…)",
+            "fr": "Épreuve (d2000, t30…)",
+            "de": "Strecke (d2000, t30…)",
+            "es": "Prueba (d2000, t30…)"
+          }
+        },
+        {
+          "key": "piece_label",
+          "type": "string",
+          "label": {
+            "en": "Piece name",
+            "fr": "Nom de l’épreuve",
+            "de": "Name der Strecke",
+            "es": "Nombre de la prueba"
+          }
+        },
+        {
+          "key": "date",
+          "type": "string",
+          "label": {
+            "en": "Date (YYYY-MM-DD)",
+            "fr": "Date (AAAA-MM-JJ)",
+            "de": "Datum (JJJJ-MM-TT)",
+            "es": "Fecha (AAAA-MM-DD)"
+          }
+        },
+        {
+          "key": "distance",
+          "type": "number",
+          "label": {
+            "en": "Distance (m)",
+            "fr": "Distance (m)",
+            "de": "Distanz (m)",
+            "es": "Distancia (m)"
+          }
+        },
+        {
+          "key": "time_text",
+          "type": "string",
+          "label": {
+            "en": "Time (7:12.4)",
+            "fr": "Temps (7:12.4)",
+            "de": "Zeit (7:12.4)",
+            "es": "Tiempo (7:12.4)"
+          }
+        },
+        {
+          "key": "pace_text",
+          "type": "string",
+          "label": {
+            "en": "Pace (1:48.1)",
+            "fr": "Allure (1:48.1)",
+            "de": "Tempo (1:48.1)",
+            "es": "Ritmo (1:48.1)"
+          }
+        },
+        {
+          "key": "previous_text",
+          "type": "string",
+          "label": {
+            "en": "Previous best",
+            "fr": "Record précédent",
+            "de": "Bisherige Bestleistung",
+            "es": "Marca anterior"
+          }
+        },
+        {
+          "key": "improvement_text",
+          "type": "string",
+          "label": {
+            "en": "Improvement",
+            "fr": "Amélioration",
+            "de": "Verbesserung",
+            "es": "Mejora"
+          }
+        },
+        {
+          "key": "first",
+          "type": "boolean",
+          "label": {
+            "en": "First of its kind",
+            "fr": "Première fois",
+            "de": "Erstes Mal",
+            "es": "Primera vez"
+          }
+        },
+        {
+          "key": "summary",
+          "type": "string",
+          "label": {
+            "en": "Summary",
+            "fr": "Résumé",
+            "de": "Zusammenfassung",
+            "es": "Resumen"
+          }
+        }
+      ]
+    },
+    {
+      "key": "milestone_reached",
+      "label": {
+        "en": "Concept2: milestone reached",
+        "fr": "Concept2 : cap franchi",
+        "de": "Concept2: Meilenstein erreicht",
+        "es": "Concept2: hito alcanzado"
+      },
+      "description": {
+        "en": "Your lifetime meters passed another million (Million Meter Club), or your season meters another 100,000.",
+        "fr": "Vos mètres depuis le début ont dépassé un nouveau million (Million Meter Club), ou ceux de la saison une nouvelle centaine de milliers.",
+        "de": "Deine Gesamtmeter haben eine weitere Million überschritten (Million Meter Club) oder deine Saisonmeter weitere 100.000.",
+        "es": "Sus metros totales superaron otro millón (Million Meter Club), o los de la temporada otros 100 000."
+      },
+      "fields": [
+        {
+          "key": "user",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Concept2 Logbook",
+            "fr": "Logbook Concept2",
+            "de": "Concept2 Logbook",
+            "es": "Logbook de Concept2"
+          },
+          "description": {
+            "en": "Leave empty for any Logbook.",
+            "fr": "Laissez vide pour tous les Logbooks.",
+            "de": "Leer lassen für jedes Logbook.",
+            "es": "Déjelo vacío para cualquier Logbook."
+          }
+        },
+        {
+          "key": "scope",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Total",
+            "fr": "Total",
+            "de": "Summe",
+            "es": "Total"
+          },
+          "description": {
+            "en": "Leave empty for both.",
+            "fr": "Laissez vide pour les deux.",
+            "de": "Leer lassen für beides.",
+            "es": "Déjelo vacío para ambos."
+          },
+          "options": [
+            {
+              "value": "lifetime",
+              "label": {
+                "en": "Lifetime (every million)",
+                "fr": "Depuis le début (chaque million)",
+                "de": "Insgesamt (jede Million)",
+                "es": "Total (cada millón)"
+              }
+            },
+            {
+              "value": "season",
+              "label": {
+                "en": "Season (every 100,000 m)",
+                "fr": "Saison (tous les 100 000 m)",
+                "de": "Saison (alle 100.000 m)",
+                "es": "Temporada (cada 100 000 m)"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "user",
+          "type": "string",
+          "label": {
+            "en": "Logbook device",
+            "fr": "Appareil du Logbook",
+            "de": "Gerät des Logbooks",
+            "es": "Dispositivo del Logbook"
+          }
+        },
+        {
+          "key": "user_name",
+          "type": "string",
+          "label": {
+            "en": "First name",
+            "fr": "Prénom",
+            "de": "Vorname",
+            "es": "Nombre"
+          }
+        },
+        {
+          "key": "scope",
+          "type": "string",
+          "label": {
+            "en": "Total (lifetime, season)",
+            "fr": "Total (lifetime, season)",
+            "de": "Summe (lifetime, season)",
+            "es": "Total (lifetime, season)"
+          }
+        },
+        {
+          "key": "meters",
+          "type": "number",
+          "label": {
+            "en": "Milestone (m)",
+            "fr": "Cap (m)",
+            "de": "Meilenstein (m)",
+            "es": "Hito (m)"
+          }
+        },
+        {
+          "key": "kilometers",
+          "type": "number",
+          "label": {
+            "en": "Milestone (km)",
+            "fr": "Cap (km)",
+            "de": "Meilenstein (km)",
+            "es": "Hito (km)"
+          }
+        },
+        {
+          "key": "season",
+          "type": "number",
+          "label": {
+            "en": "Season (end year)",
+            "fr": "Saison (année de fin)",
+            "de": "Saison (Endjahr)",
+            "es": "Temporada (año final)"
+          }
+        },
+        {
+          "key": "summary",
+          "type": "string",
+          "label": {
+            "en": "Summary",
+            "fr": "Résumé",
+            "de": "Zusammenfassung",
+            "es": "Resumen"
+          }
+        }
+      ]
+    },
+    {
+      "key": "challenge_started",
+      "label": {
+        "en": "Concept2: challenge started",
+        "fr": "Concept2 : défi lancé",
+        "de": "Concept2: Challenge gestartet",
+        "es": "Concept2: reto iniciado"
+      },
+      "description": {
+        "en": "A new Concept2 challenge opened (Holiday Challenge, Global Marathon…). Public list, read every six hours.",
+        "fr": "Un nouveau défi Concept2 a commencé (Holiday Challenge, Global Marathon…). Liste publique, lue toutes les six heures.",
+        "de": "Eine neue Concept2-Challenge hat begonnen (Holiday Challenge, Global Marathon…). Öffentliche Liste, alle sechs Stunden gelesen.",
+        "es": "Comenzó un nuevo reto Concept2 (Holiday Challenge, Global Marathon…). Lista pública, leída cada seis horas."
+      },
+      "variables": [
+        {
+          "key": "challenge",
+          "type": "string",
+          "label": {
+            "en": "Challenge key",
+            "fr": "Clé du défi",
+            "de": "Schlüssel der Challenge",
+            "es": "Clave del reto"
+          }
+        },
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Name",
+            "fr": "Nom",
+            "de": "Name",
+            "es": "Nombre"
+          }
+        },
+        {
+          "key": "start",
+          "type": "string",
+          "label": {
+            "en": "Start (YYYY-MM-DD)",
+            "fr": "Début (AAAA-MM-JJ)",
+            "de": "Beginn (JJJJ-MM-TT)",
+            "es": "Inicio (AAAA-MM-DD)"
+          }
+        },
+        {
+          "key": "end",
+          "type": "string",
+          "label": {
+            "en": "End (YYYY-MM-DD)",
+            "fr": "Fin (AAAA-MM-JJ)",
+            "de": "Ende (JJJJ-MM-TT)",
+            "es": "Fin (AAAA-MM-DD)"
+          }
+        },
+        {
+          "key": "description",
+          "type": "string",
+          "label": {
+            "en": "Description (English)",
+            "fr": "Description (en anglais)",
+            "de": "Beschreibung (Englisch)",
+            "es": "Descripción (en inglés)"
+          }
+        },
+        {
+          "key": "link",
+          "type": "string",
+          "label": {
+            "en": "Link",
+            "fr": "Lien",
+            "de": "Link",
+            "es": "Enlace"
+          }
+        },
+        {
+          "key": "summary",
+          "type": "string",
+          "label": {
+            "en": "Summary",
+            "fr": "Résumé",
+            "de": "Zusammenfassung",
+            "es": "Resumen"
+          }
+        }
+      ]
+    }
+  ],
+  "scene_actions": [
+    {
+      "key": "get_summary",
+      "timeout_seconds": 15,
+      "label": {
+        "en": "Concept2: read the Logbook summary",
+        "fr": "Concept2 : lire le résumé du Logbook",
+        "de": "Concept2: Logbook-Zusammenfassung lesen",
+        "es": "Concept2: leer el resumen del Logbook"
+      },
+      "description": {
+        "en": "The last workout and the totals from the last reading, for a message or a condition. No request to Concept2.",
+        "fr": "La dernière séance et les totaux de la dernière lecture, pour un message ou une condition. Aucune requête à Concept2.",
+        "de": "Das letzte Training und die Summen aus der letzten Abfrage, für eine Nachricht oder Bedingung. Keine Anfrage an Concept2.",
+        "es": "La última sesión y los totales de la última lectura, para un mensaje o una condición. Ninguna solicitud a Concept2."
+      },
+      "fields": [
+        {
+          "key": "user",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Concept2 Logbook",
+            "fr": "Logbook Concept2",
+            "de": "Concept2 Logbook",
+            "es": "Logbook de Concept2"
+          },
+          "description": {
+            "en": "Leave empty for the linked Logbook.",
+            "fr": "Laissez vide pour le Logbook lié.",
+            "de": "Leer lassen für das verknüpfte Logbook.",
+            "es": "Déjelo vacío para el Logbook vinculado."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "key": "user_name",
+          "type": "string",
+          "label": {
+            "en": "First name",
+            "fr": "Prénom",
+            "de": "Vorname",
+            "es": "Nombre"
+          }
+        },
+        {
+          "key": "last_machine",
+          "type": "string",
+          "label": {
+            "en": "Last machine",
+            "fr": "Dernière machine",
+            "de": "Letztes Gerät",
+            "es": "Última máquina"
+          }
+        },
+        {
+          "key": "last_date",
+          "type": "string",
+          "label": {
+            "en": "Last workout date",
+            "fr": "Date de la dernière séance",
+            "de": "Datum des letzten Trainings",
+            "es": "Fecha de la última sesión"
+          }
+        },
+        {
+          "key": "last_distance",
+          "type": "number",
+          "label": {
+            "en": "Last distance (m)",
+            "fr": "Dernière distance (m)",
+            "de": "Letzte Distanz (m)",
+            "es": "Última distancia (m)"
+          }
+        },
+        {
+          "key": "last_time_text",
+          "type": "string",
+          "label": {
+            "en": "Last time (7:12.4)",
+            "fr": "Dernier temps (7:12.4)",
+            "de": "Letzte Zeit (7:12.4)",
+            "es": "Último tiempo (7:12.4)"
+          }
+        },
+        {
+          "key": "last_pace_text",
+          "type": "string",
+          "label": {
+            "en": "Last pace",
+            "fr": "Dernière allure",
+            "de": "Letztes Tempo",
+            "es": "Último ritmo"
+          }
+        },
+        {
+          "key": "last_calories",
+          "type": "number",
+          "label": {
+            "en": "Last calories (kcal)",
+            "fr": "Dernières calories (kcal)",
+            "de": "Letzte Kalorien (kcal)",
+            "es": "Últimas calorías (kcal)"
+          }
+        },
+        {
+          "key": "last_heart_rate",
+          "type": "number",
+          "label": {
+            "en": "Last heart rate (bpm)",
+            "fr": "Dernière fréquence cardiaque (bpm)",
+            "de": "Letzte Herzfrequenz (S/min)",
+            "es": "Última frecuencia cardiaca (ppm)"
+          }
+        },
+        {
+          "key": "last_stroke_rate",
+          "type": "number",
+          "label": {
+            "en": "Last stroke rate",
+            "fr": "Dernière cadence",
+            "de": "Letzte Schlagzahl",
+            "es": "Último ritmo de palada"
+          }
+        },
+        {
+          "key": "today_meters",
+          "type": "number",
+          "label": {
+            "en": "Meters today",
+            "fr": "Mètres aujourd’hui",
+            "de": "Meter heute",
+            "es": "Metros hoy"
+          }
+        },
+        {
+          "key": "week_meters",
+          "type": "number",
+          "label": {
+            "en": "Meters this week",
+            "fr": "Mètres de la semaine",
+            "de": "Meter dieser Woche",
+            "es": "Metros de la semana"
+          }
+        },
+        {
+          "key": "week_workouts",
+          "type": "number",
+          "label": {
+            "en": "Workouts this week",
+            "fr": "Séances de la semaine",
+            "de": "Trainings dieser Woche",
+            "es": "Sesiones de la semana"
+          }
+        },
+        {
+          "key": "month_meters",
+          "type": "number",
+          "label": {
+            "en": "Meters this month",
+            "fr": "Mètres du mois",
+            "de": "Meter dieses Monats",
+            "es": "Metros del mes"
+          }
+        },
+        {
+          "key": "season_meters",
+          "type": "number",
+          "label": {
+            "en": "Meters this season",
+            "fr": "Mètres de la saison",
+            "de": "Meter dieser Saison",
+            "es": "Metros de la temporada"
+          }
+        },
+        {
+          "key": "lifetime_meters",
+          "type": "number",
+          "label": {
+            "en": "Lifetime meters",
+            "fr": "Mètres depuis le début",
+            "de": "Gesamtmeter",
+            "es": "Metros totales"
+          }
+        },
+        {
+          "key": "best_2000_text",
+          "type": "string",
+          "label": {
+            "en": "RowErg 2,000 m best",
+            "fr": "Record 2 000 m RowErg",
+            "de": "RowErg-Bestzeit 2.000 m",
+            "es": "Mejor 2000 m RowErg"
+          }
+        },
+        {
+          "key": "summary",
+          "type": "string",
+          "label": {
+            "en": "Summary",
+            "fr": "Résumé",
+            "de": "Zusammenfassung",
+            "es": "Resumen"
+          }
+        }
+      ]
+    }
+  ]
+}
